@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>RSE Wiki</title>
+	<link rel="icon" href="../favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="og:title" content="RSE Wiki">
+    <meta name="og:description" content="RSE-060: The Great Inevitability">
+    <meta name="og:image" content="https://rsewiki.netlify.app/section01/media/060.webp">
+    <link rel="stylesheet" href="entries.css">
+  </head>
+
+<script>
+let repository = "repos/sdslayer100/rsewiki"
+let targetFile = "section01/060.html"
+fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetch this URL
+.then(x => x.json()) // convert to JSON
+.then(commits => { // "commits" is a list of all the commits + details
+    let mostRecentCommit = commits[0] // get the first commit in the list
+    let commitDate = mostRecentCommit.commit.author.date // get the date (inside commit.author.date) 
+    let dateObj = new Date(commitDate) // convert to a JS date which can be styled in any way you want
+
+    // dateObj has a bunch of functions for styling however you want
+    // full list - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#instance_methods
+    console.log("Raw Date: " + dateObj)
+    console.log("Long Date: " + dateObj.toDateString())
+    console.log("Short Date: " + dateObj.toLocaleDateString('en-US'))
+    console.log("Unix Timestamp: " + dateObj.getTime())
+	var options = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false };
+	options.timeZone = 'PST';
+	options.timeZoneName = 'short';
+	document.getElementById("demo").innerHTML = dateObj.toLocaleString("en-US", options);
+})
+</script>
+    <h1>RSE-060</h1>
+    <h2>The Great Inevitability</h2>
+	<div>DANGER LEVEL: 5</div>
+	<div>CLEARANCE LEVEL: 5</div>
+	<br>
+	<div style="font-size:18px;"><a href="./059.html">[← RSE-059]</a> <a href="./random.html">[RANDOM]</a> <a href="./061.html">[RSE-061→]</a></div>
+    <hr>
+    </hr>
+
+
+    <p>
+      <table>
+        <tr>
+          <th><img src="media/060.webp" style="width:240px;height:auto;"/></th>
+        </tr>
+        <tr>
+          <th>Digital recreation of RSE-060</th>
+        </tr>
+      </table>
+    </p>
+    <h3>DESCRIPTION</h3>
+	
+    <p>RSE-060 is a single microscopic particle of unknown composition and dimensional properties that continuously travels toward a randomly selected human somewhere on Earth. It has only been observed to target humans, as no instances of RSE-060 selecting animals, plants, or other biological organisms have been recorded. It follows the shortest possible straight line path between its current position and its selected target. It does not navigate around obstacles and passes through all knwon forms of matter, including solid structures. Its passages through matter produces no observable physical interaction or damage. Attempts to intercept or obstruct RSE-060's path have not shown a change in its behavior.
+	<br>
+	<br>
+	 RSE-060 selects a single human target through an unknown process believed to be random. Once selected, the target cannot be changed voluntarily by the particle. RSE-060 adjusts its trajectory to account for its target's movements. There are only two known circumstances in which its movement changes: successful contact with its target, and its target dying from an external cause before contact. Upon making contact with its intended target, RSE-060 causes instant death via unknown means. It can freely pass through other humans without causing any effect, even if they occupy the same space as its trajectory. The RSE Association is unable to determine how RSE-060 distinguishes its intended target from other individuals.
+	 <br>
+	<br>
+	While RSE-060 is separated from its target by large distances, it can travel at extremely high velocities, able to cross continents in relatively short periods of time. However, as its distance from its target decreases, its speed drops drastically. This deceleration becomes increasingly observable as it approaches its target, eventually reducing its speed to fractions of a millimeter per day. Due to how miniscule of speeds RSE-060 can reach, it can spend several years covering the final meters of its trajectory. Individual journeys can last several years or potentially decades. No maximum travel time has been established.
+	<br>
+
+
+</p>
+    <hr>
+    </hr>
+    <h3>CONTAINMENT PROCEDURES</h3>
+	
+	<p>Due to the nature of RSE-060, it is not considered containable under currently understood physical principles. Containment efforts have been replaced with continuous monitoring, trajectory analysis, and impact prediction. RSE Association tracking stations maintain constant surveillance of RSE-060, recording its position and projected trajectory. Once a target has been identified, their identity is to be documented and monitored until RSE-060's path changes. In the event that the selected target dies from external causes before contact, RSE faculty are to continue monitoring RSE-060 until a new target is selected. Attempts to physically intercept, redirect, or obstruct RSE-060 are prohibited as previous testing has demonstrated that it is unaffected by external factors.
+	<br>
+	</p>
+    
+
+
+
+	</div>
+	
+	
+	<hr></hr>
+	<div><a href="./section01.html">[BACK]</a> <a href="../index.html">[HOME]</a></div><br>
+	<footer>Written by Lix
+		<br><span style="color:#ffffff;font-family:Times New Roman;font-variant:none;">Date acquired: N/A</span>
+		<br><span style="color:#ffffff;font-family:Times New Roman;font-variant:none;">Last updated: </span>
+	<span id='demo' style="color:#ffffff;font-family:Times New Roman;font-variant:none;"></footer>
+	
+  </body>
+
+</html>
