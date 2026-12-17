@@ -145,6 +145,35 @@ def github_authors(events):
     return logins
 
 
+def rewrite_overrides():
+    """Read optional, retroactive labels without changing the original commits."""
+    path = ROOT / 'rewrites.txt'
+    overrides = set()
+    if not path.is_file():
+        return overrides
+    for line_no, raw in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+        line = raw.partition('#')[0].strip()
+        if not line:
+            continue
+        match = re.fullmatch(
+            r'(?:https://github\.com/sdslayer(?:100)?/rsewiki/commit/)?'
+            r'([0-9a-f]{7,40})/?(?:\?[^\s]*)?(?:\s+(?:RSE-)?([0-9]{1,3}))?',
+            line, re.I)
+        if not match:
+            print(f'WARNING: Invalid entry in rewrites.txt on line {line_no}. Skipping.')
+            continue
+        sha, number = match.groups()
+        sha = sha.lower()
+        if len(sha) < 40:
+            results = git('rev-parse', '--disambiguate=' + sha).splitlines()
+            if len(results) != 1:
+                print(f'WARNING: Unknown or ambiguous SHA on rewrites.txt line {line_no}.')
+                continue
+            sha = results[0]
+        overrides.add((sha, f'section01/{number.zfill(3)}.html' if number else None))
+    return overrides
+
+
 def candidates():
     if Path(git('rev-parse', '--show-toplevel').strip()).resolve() != ROOT:
         raise ValueError('The wiki is not at the root of a Git checkout.')
@@ -155,6 +184,7 @@ def candidates():
         except subprocess.SubprocessError:
             print('WARNING: Could not fetch older commits. Using local history.')
     skip = set(boundary.read_text().split()) if boundary.exists() else set()
+    overrides = rewrite_overrides()
     log = git('log', '--root', '--no-merges', '--topo-order', '--find-renames=50%',
               '--format=@@%H %at %P%x00%an%x00%ae%x00%s', '--name-status', 'HEAD', '--',
               'section01/[0-9][0-9][0-9].html')
@@ -179,7 +209,9 @@ def candidates():
                               '' if status == 'D' else paths[-1]))
         hide = len(pairs) >= BULK_THRESHOLD or '[skip activity]' in subject
         for old, new in pairs:
-            rewrite = bool(old and new and '[rewrite]' in subject)
+            tagged = ('[rewrite]' in subject or (sha, None) in overrides
+                      or (sha, new) in overrides)
+            rewrite = bool(old and new and tagged)
             if not hide:
                 changes.append(Change(int(seconds), sha, parent, old, new,
                                       rewrite, bool(new and new not in retired),
