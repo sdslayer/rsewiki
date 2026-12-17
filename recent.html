@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <title>Recent Activity | RSE Wiki</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recent additions and edits to the RSE Wiki's Section 01 articles.">
+  <meta name="description" content="Recent changes to Section 01 articles, including previous titles and deletions.">
   <link rel="icon" href="./favicon.png">
   <link rel="stylesheet" href="./sections2.css">
   <style>
     body { color: white; font-family: Helvetica, Arial, sans-serif; text-align: center; }
-    main { max-width: 1060px; margin: 0 auto; }
+    main { max-width: 1180px; margin: 0 auto; }
     nav, table, #filters { background: black; }
     nav, #filters { padding: 9px 0; font-size: 17px; }
     a:link, a:visited, button { color: cyan; }
@@ -31,9 +31,14 @@
     td:nth-child(3), th:nth-child(3) { text-align: left; overflow-wrap: anywhere; }
     td:last-child { font-size: 14px; }
     .action { font-weight: bold; text-transform: uppercase; font-size: 14px; }
+    .author { font-size: 15px; overflow-wrap: anywhere; max-width: 13rem; }
     [data-action="Created"] .action { color: #80ff96; }
+    [data-action="Renamed"] .action { color: #ffdb75; }
+    [data-action="Rewritten"] .action { color: #dcb0ff; }
+    [data-action="Deleted"] .action { color: #ff8181; }
+    .prior { color: #ccc; }
     tbody tr:hover, tbody tr:focus-within { background: #200020; }
-    @media (max-width: 740px) {
+    @media (max-width: 850px) {
       h1 { font-size: 26px; }
       table, tbody { display: block; }
       thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
@@ -44,9 +49,13 @@
       td { border: none; text-align: left; padding: 5px; }
       td:nth-child(3) { grid-column: 1; grid-row: 1; }
       td.action { grid-column: 2; grid-row: 1; }
-      td:nth-child(even) { text-align: right; }
+      td.action, td:last-child { text-align: right; }
+      td:first-child { grid-row: 2; grid-column: 1 / -1; }
+      td.author { grid-row: 3; grid-column: 1; font-size: 14px; max-width: none; }
+      td.author::before { content: "By "; }
+      td:last-child { grid-row: 3; grid-column: 2; }
       td:first-child, td:last-child, td.action { font-size: 13px; }
-      td[colspan] { grid-column: 1 / -1; text-align: center; }
+      td[colspan]:last-child { grid-row: 1; grid-column: 1 / -1; text-align: center; }
       button { font-size: 13px; padding: 7px 3px; }
     }
   </style>
@@ -59,6 +68,9 @@
       <button type="button" data-filter="All" aria-pressed="true">[ALL]</button>
       <button type="button" data-filter="Created" aria-pressed="false">[CREATED]</button>
       <button type="button" data-filter="Edited" aria-pressed="false">[EDITED]</button>
+      <button type="button" data-filter="Renamed" aria-pressed="false">[RENAMED]</button>
+      <button type="button" data-filter="Rewritten" aria-pressed="false">[REWRITTEN]</button>
+      <button type="button" data-filter="Deleted" aria-pressed="false">[DELETED]</button>
     </div>
     <table aria-label="Section 01 article activity, newest first">
       <thead>
@@ -66,12 +78,13 @@
           <th scope="col">DATE &amp; TIME</th>
           <th scope="col">ACTION</th>
           <th scope="col">ARTICLE</th>
+          <th scope="col">AUTHOR</th>
           <th scope="col">GITHUB</th>
         </tr>
       </thead>
       <tbody>
       <!-- BEGIN ACTIVITY -->
-      <tr><td colspan="4">Article history is available after a build from the Git repository.</td></tr>
+      <tr><td colspan="5">Article history is available after a build from the Git repository.</td></tr>
       <!-- END ACTIVITY -->
       </tbody>
     </table>
