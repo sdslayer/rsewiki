@@ -2,8 +2,8 @@
   const links = document.querySelectorAll('a[data-random]');
   if (!links.length) return;
 
-  const index = new URL('./section01.html', document.currentScript.src);
-  const folder = new URL('.', index);
+  const index = new URL('/section01.html', location.href);
+  const folder = new URL('/section01/', location.href);
   const here = new URL(location.href);
   const path = url => url.pathname.replace(/\/$/, '').replace(/\.html$/i, '');
   const is000 = path(here) === folder.pathname + '000';
