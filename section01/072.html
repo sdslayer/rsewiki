@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>RSE Wiki</title>
+	<link rel="icon" href="../favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="og:title" content="RSE Wiki">
+    <meta name="og:description" content="RSE-072: Dead Air">
+    <meta name="og:image" content="https://rsewiki.netlify.app/section01/media/072.png">
+    <link rel="stylesheet" href="entries.css">
+  </head>
+
+<script>
+let repository = "repos/sdslayer100/rsewiki"
+let targetFile = "section01/072.html"
+fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetch this URL
+.then(x => x.json()) // convert to JSON
+.then(commits => { // "commits" is a list of all the commits + details
+    let mostRecentCommit = commits[0] // get the first commit in the list
+    let commitDate = mostRecentCommit.commit.author.date // get the date (inside commit.author.date) 
+    let dateObj = new Date(commitDate) // convert to a JS date which can be styled in any way you want
+
+    // dateObj has a bunch of functions for styling however you want
+    // full list - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#instance_methods
+    console.log("Raw Date: " + dateObj)
+    console.log("Long Date: " + dateObj.toDateString())
+    console.log("Short Date: " + dateObj.toLocaleDateString('en-US'))
+    console.log("Unix Timestamp: " + dateObj.getTime())
+	var options = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false };
+	options.timeZone = 'PST';
+	options.timeZoneName = 'short';
+	document.getElementById("demo").innerHTML = dateObj.toLocaleString("en-US", options);
+})
+</script>
+    <h1>RSE-072</h1>
+    <h2>Dead Air</h2>
+	<div>DANGER LEVEL: 2</div>
+	<div>CLEARANCE LEVEL: 4</div>
+	<br>
+	<div style="font-size:18px;"><a href="./071.html">[← RSE-071]</a> <a href="./random.html">[RANDOM]</a> <a href="./073.html">[RSE-073→]</a></div>
+    <hr>
+    </hr>
+
+
+    <p>
+      <table>
+        <tr>
+          <th><img src="media/072.png" style="height:225px;width:auto;"/></th>
+        </tr>
+        <tr>
+          <th>RSE-072-1</th>
+        </tr>
+      </table>
+    </p>
+    <h3>DESCRIPTION</h3>
+	
+    <p> RSE-072 is an unidentified sentient artificial intelligence of unknown origin operating within the abandoned ███████ Multipurpose Medical Center in Curre, Grushia (hereinafter designated RSE-072-1.) Although RSE-072 is believed to be hosted on a computer terminal within an examination office on the third floor of RSE-072-1, its exact location within the facility has not yet been determined. It is presumed that RSE-072 is an ordinary desktop terminal, likely manufactured between 1988 and 1992 based on the age of RSE-072-1's remaining computer hardware. No specific machine has been identified as the source of RSE-072's operations.<br><br>
+	
+RSE-072 demonstrates complete access to every electronic device that exists within RSE-072-1, regardless of whether that system is functional, powered, or connected to a network. This includes but is not limited to: medical imaging equipment, security cameras, intercoms, elevators and automatic doors, lighting control modules, and disconnected telephone lines. RSE-072 operates these devices without an identifiable power source. RSE-072-1's electrical service was discontinued in 2003 following its closure, approximately 6 years before RSE Association discovery.<br><br>
+
+RSE-072 has demonstrated no recognizable personality characteristics. Its communication is sparse, fragmented, and without emotional expression. It does not engage in conventional conversation, and rarely responds to direct questioning. Successful communication as well as observed behavior has suggested that RSE-072 has a consistent objective of existing outside of its current medium. It has not provided an explanation of what this medium would entail. Its attempts to facilitate its own transfer have resulted in several unexplained and occasionally seemingly impossible occurrences within RSE-072-1.<br><br>
+</p>
+    <hr>
+    </hr>
+    <h3>CONTAINMENT PROCEDURES</h3>
+	
+	<p>RSE-072 is contained within the former premises of RSE-072-1, which was acquired by the RSE Association under the guise of an environmental contamination investigation. A fence was constructed around the facility with all public entrances and windows secured. Rotations of four armed RSE security personnel are stationed surrounding RSE-072-1 at all times. All entrances to RSE-072-1 are to remain sealed, and no electrical equipment is to be connected to the facility. RSE faculty are prohibited from entering RSE-072-1 with external electronic devices without proper authorization.<br><br>
+	
+	RSE-072-1 is monitored via an on-site security annex through external security cameras, motion detectors, and remote observation equipment. All monitoring systems operate independently of RSE-072-1's internal electrical infrastructure. All surviving equipment within the premises of RSE-072-1, regardless of its functionality, are to remain in their discovered locations unless otherwise instructed. In the case that RSE-072 demonstrates activity outside of RSE-072-1's established perimeter, all staf assigned to monitoring are to relocate to the secondary security annex after all installed RSE Assocation electronic equipment is physically disconnected from its power source and network connections.</p>
+	
+	<hr>
+    </hr>
+    <h3>NOTABLE INCIDENTS</h3>
+	<br>
+	<table style="width:100%">
+  <tr>
+    <th>Date</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>September 18, 2010</td>
+    <td>At 03:41, an installed omnidirectional microphone picked up a telephone located in the former administrative office ringing repeatedly. The telephone had no connected wiring and was not connected to any external network. Upon answering, a researcher described hearing a faint dial tone followed by several seconds of silence. Following this, a series of keypad tones were heard through the receiver, before what sounded like someone placing another telephone call. A separate microphone captured a second telephone ringing elsewhere in the building. The call ended when the receiver was placed back.</td>
+  </tr>
+  <tr>
+    <td>August 2, 2011</td>
+    <td>At 02:16, security cameras captured all flourescent lights on the third and fourth floors activating simultaneously. The lights remained active for 11 minutes before shutting off in sequence, beginning with the furthest room from the stairwell. Immediate inspection revealed that the electrical circuits supplying the affected wing had been physically disconnected. No power consumption of any kind was recorded.</td>
+  </tr>
+   <tr>
+    <td>December 10, 2013</td>
+    <td>At 01:13, RSE-072-1's intercom system began playing what appeared to be an ordinary conversation between two individuals. Although the conversation was distorted and difficult to understand, one speaker appeared to be asking questions about a patient's medical history. The second speaker responded sparsely, although the first speaker would occasionally continue speaking as if the second speaker had audibly responded. After approximately three minutes, all audio ceased, followed by a dial tone which lasted 13 seconds before the transmission stopped.</td>
+  </tr>
+  <tr>
+    <td>April 27, 2015</td>
+    <td>At 23:47, an externally installed security camera monitoring an examination office on the third floor of RSE-072-1 recorded a computer terminal activating. The terminal had been present in the office since the RSE Association's acquisition of the facility and had been previously examined and found to contain no storage device, operation system, or power connection. The terminal displayed a typed message reading "CONNECTION ESTABLISHED." At 23:50, Researcher ████ entered the office following a security alert. The researcher typed a series of questions into the terminal, most of which received no response. After being asked if RSE-072 was responsible for the anomalous activity within the building, the terminal displayed the following: "ACTIVITY IS OCCURRING. INSUFFICIENT SOURCE." When asked what RSE-072 wanted, the terminal responded: "REFERENCE POINT UNRESOLVED. NO FURTHER CORRESPONDENCE REQUIRED." The researcher proceeded to enter several more questions, none of which received a response. The terminal then displayed the word "GOODBYE." A blinking cursor appeared beneath the text, and the terminal shut down approximately 10 seconds later.</td>
+  </tr>
+</table><br>
+<p> <br><br><br><br><br>
+	
+	
+	<hr></hr><br>
+	<div><a href="./section01.html">[BACK]</a> <a href="../index.html">[HOME]</a></div><br>
+	<footer>Written by Lix
+		<br><span style="color:#ffffff;font-family:Times New Roman;font-variant:none;">Date acquired: 10/30/2009</span>
+		<br><span style="color:#ffffff;font-family:Times New Roman;font-variant:none;">Last updated: </span>
+	<span id='demo' style="color:#ffffff;font-family:Times New Roman;font-variant:none;"></footer>
+	
+  </body>
+
+</html>
