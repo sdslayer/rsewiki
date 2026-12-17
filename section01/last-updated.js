@@ -18,7 +18,7 @@
 
   // EXCLUDED TIME PERIODS (Unix seconds, inclusive)
   const excludedRanges = [
-    [1797478200, 1797481800],
+    [1797477960, 1797481800],
   ];
 
   output.textContent = 'Loading...';
