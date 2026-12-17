@@ -8,6 +8,67 @@
   const path = url => url.pathname.replace(/\/$/, '').replace(/\.html$/i, '');
   const is000 = path(here) === folder.pathname + '000';
 
+  // Automatically generate previous and next article links.
+const current = path(here).split('/').pop();
+const rows = [];
+
+if (!is000 && /^\d{3}$/.test(current)) {
+  for (const link of links) {
+    const siblings = [...link.parentElement.querySelectorAll(':scope > a')];
+
+    const prev = siblings.find(a =>
+      a.hasAttribute('data-prev') || a.textContent.includes('←')
+    );
+
+    const next = siblings.find(a =>
+      a.hasAttribute('data-next') || a.textContent.includes('→')
+    );
+
+    if (!prev && !next) continue;
+
+    // Hide the original links until valid destinations are found.
+    for (const arrow of [prev, next]) {
+      if (!arrow) continue;
+      arrow.removeAttribute('href');
+      arrow.hidden = true;
+    }
+
+    rows.push({ link, prev, next });
+  }
+}
+
+function updateArrows(articles) {
+  // Sort published articles and exclude RSE-000.
+  const ids = [...articles.keys()]
+    .filter(id => id !== '000')
+    .sort();
+
+  const before = ids.filter(id => id < current).pop();
+  const after = ids.find(id => id > current);
+
+  for (const row of rows) {
+    if (before) {
+      const prev = row.prev || document.createElement('a');
+
+      prev.href = articles.get(before);
+      prev.textContent = `[← RSE-${before}]`;
+      prev.hidden = false;
+
+      if (!row.prev) row.link.before(prev, ' ');
+    }
+
+    if (after) {
+      const next = row.next || document.createElement('a');
+
+      next.href = articles.get(after);
+      next.textContent = `[RSE-${after} →]`;
+      next.hidden = false;
+
+      if (!row.next) row.link.after(' ', next);
+    }
+  }
+}
+
   async function getArticles() {
     let root = document;
 
@@ -55,6 +116,10 @@
     }
 
     // Include the unlisted article.
+    // Update previous and next navigation.
+    updateArrows(articles);
+
+    // Include the unlisted article for random selection only.
     articles.set('000', new URL('000.html', folder).href);
 
     // Exclude the current article.
