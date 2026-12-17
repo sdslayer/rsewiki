@@ -6,4 +6,7 @@
 # https://github.com/sdslayer/rsewiki/commit/0123456789abcdef0123456789abcdef01234567
 # 0123456789abcdef0123456789abcdef01234567 008
 #
+# If a commit affected multiple articles but only one was rewritten, specify it's number:
+# abc1234 008
+#
 # Remove a line to undo its override. Existing [rewrite] tags still apply.
