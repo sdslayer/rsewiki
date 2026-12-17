@@ -11,34 +11,14 @@
     <link rel="stylesheet" href="entries.css">
   </head>
 
-<script>
-let repository = "repos/sdslayer100/rsewiki"
-let targetFile = "section01/033.html"
-fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetch this URL
-.then(x => x.json()) // convert to JSON
-.then(commits => { // "commits" is a list of all the commits + details
-    let mostRecentCommit = commits[0] // get the first commit in the list
-    let commitDate = mostRecentCommit.commit.author.date // get the date (inside commit.author.date) 
-    let dateObj = new Date(commitDate) // convert to a JS date which can be styled in any way you want
-
-    // dateObj has a bunch of functions for styling however you want
-    // full list - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date#instance_methods
-    console.log("Raw Date: " + dateObj)
-    console.log("Long Date: " + dateObj.toDateString())
-    console.log("Short Date: " + dateObj.toLocaleDateString('en-US'))
-    console.log("Unix Timestamp: " + dateObj.getTime())
-	var options = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false };
-	options.timeZone = 'PST';
-	options.timeZoneName = 'short';
-	document.getElementById("demo").innerHTML = dateObj.toLocaleString("en-US", options);
-})
-</script>
+<script src="./last-updated.js" defer></script>
     <h1>RSE-033</h1>
     <h2>Vacuum Purgatory</h2>
 	<div>DANGER LEVEL: 2</div>
 	<div>CLEARANCE LEVEL: 4</div>
 	<br>
-	<div style="font-size:18px;"><a href="./032.html">[← RSE-032]</a> <a href="./random.html">[RANDOM]</a> <a href="./034.html">[RSE-034→]</a></div>
+	<div style="font-size:18px;"><a href="./032.html">[← RSE-032]</a> <a href="./section01.html" data-random>[RANDOM]</a>
+<script src="./random.js" defer></script> <a href="./034.html">[RSE-034→]</a></div>
     <hr>
     </hr>
 	 <p>
@@ -90,7 +70,7 @@ The site is checked on the 21st of each month, to avoid █████ from █
 	
 	
 	<hr></hr><br>
-	<div><a href="./section01.html">[BACK]</a> <a href="../index.html">[HOME]</a></div><br>
+	<div><a href="../section01.html">[BACK]</a> <a href="../index.html">[HOME]</a></div><br>
 	<footer>Written by Lix
 		<br><span style="color:#ffffff;font-family:Times New Roman;font-variant:none;">Last updated: </span>
 	<span id='demo' style="color:#ffffff;font-family:Times New Roman;font-variant:none;"></footer>
