@@ -1,6 +1,8 @@
 """Run python3 build-archive.py after adding .txt files anywhere under rse_old/.
 The Netlify build does this automatically. No dependencies or remote requests.
 Optional descriptions.json in a directory maps exact filenames to descriptions.
+Optional archive-dates.json next to this script maps paths relative to rse_old/
+to UTC timestamps exported by capture-dates.html. Saved dates override Git.
 """
 from datetime import datetime, timezone
 from html import escape
@@ -36,6 +38,46 @@ def timestamps():
             if path:
                 times.setdefault(ROOT / os.fsdecode(path), int(stamp))
     return times
+
+
+def saved_dates():
+    """Read a snapshot of the original files' modification times, if supplied."""
+    source = ROOT / 'archive-dates.json'
+    if not source.is_file() or source.is_symlink():
+        return {}
+    try:
+        data = json.loads(source.read_text(encoding='utf-8-sig'))
+        if not isinstance(data, dict):
+            raise ValueError('Expected a mapping of relative paths to dates')
+    except (OSError, ValueError) as exc:
+        print(f'WARNING: Cannot read archive-dates.json ({exc}). Using Git dates.')
+        return {}
+
+    saved = {}
+    for key, value in data.items():
+        parts = key.split('/')
+        if (not key.lower().endswith('.txt') or '\\' in key or ':' in key or
+                any(not p or p.startswith('.') or '\x00' in p for p in parts)):
+            print(f'WARNING: Ignoring invalid archive path {key!r}.')
+            continue
+        try:
+            if not isinstance(value, str):
+                raise ValueError('Expected an ISO date')
+            date = datetime.fromisoformat(value.replace('Z', '+00:00'))
+            if date.tzinfo is None:
+                raise ValueError('Missing UTC offset')
+            stamp = int(date.timestamp())
+            datetime.fromtimestamp(stamp, timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            print(f'WARNING: Ignoring invalid date for {key!r}.')
+            continue
+        item = ARCHIVE.joinpath(*parts)
+        if item.is_file() and not item.is_symlink():
+            saved[item] = stamp
+        else:
+            print(f'WARNING: No matching archive file for {key!r}.')
+    print(f'Loaded original modification dates for {len(saved)} files.')
+    return saved
 
 
 def file_size(size):
@@ -207,4 +249,6 @@ if __name__ == '__main__':
     ARCHIVE.mkdir(exist_ok=True)
     if ARCHIVE.is_symlink():
         raise SystemExit('rse_old must be a real directory.')
-    build(ARCHIVE, timestamps())
+    times = timestamps()
+    times.update(saved_dates())
+    build(ARCHIVE, times)
