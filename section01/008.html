@@ -13,7 +13,7 @@
 
 <script>
 let repository = "repos/sdslayer100/rsewiki"
-let targetFile = "section01/025.html"
+let targetFile = "section01/008.html"
 fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetch this URL
 .then(x => x.json()) // convert to JSON
 .then(commits => { // "commits" is a list of all the commits + details
@@ -37,7 +37,8 @@ fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetc
 	<div>DANGER LEVEL: 3</div>
 	<div>CLEARANCE LEVEL: 4</div>
 	<br>
-	<div style="font-size:18px;"><a href="./007.html">[← RSE-007]</a> <a href="./random.html">[RANDOM]</a> <a href="./009.html">[RSE-009→]</a></div>
+	<div style="font-size:18px;"><a href="./007.html">[← RSE-007]</a> <a href="./section01.html" data-random>[RANDOM]</a>
+<script src="./random.js" defer></script> <a href="./009.html">[RSE-009→]</a></div>
     <hr>
     </hr>
 
