@@ -1,3 +1,10 @@
 [build]
-  command = "python3 build-table.py && python3 build-activity.py"
+  command = "python3 build-table.py && python3 build-activity.py && python3 build-archive.py"
   publish = "."
+
+[[headers]]
+  for = "/rse_old/*.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Content-Disposition = "inline"
+    X-Content-Type-Options = "nosniff"

@@ -5,14 +5,36 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="description" content="Home page for the RSE Association.">
 		<link rel="stylesheet" href="./sections2.css">
+		<style>
+			body {
+				display: grid;
+				grid-template-rows: 1fr auto;
+				row-gap: 16px;
+				min-height: 100vh;
+				min-height: 100dvh;
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0 8px 8px;
+			}
+
+			footer {
+				background: black;
+				text-align: center;
+				padding: 3px 0;
+			}
+		</style>
 	</head>
-<body>
-	<h1>RSE Wiki</h1>
-		<p><a href="./info/info.html">Information</a></p>
-		<p><a href="./sort/table.html">Sortable Table</a></p>
-		<p><a href="./recent.html">Recent Activity</a></p>
-	<b></b>
-		<p><a href="./section01.html">Section 01 [RSE-001 through RSE-100]</a></p>
-		<p>Section 02 [RSE-101 through RSE-200]</p>
-</body>
+	<body>
+		<main>
+			<h1>RSE Wiki</h1>
+			<p><a href="./info/info.html">Information</a></p>
+			<p><a href="./sort/table.html">Sortable Table</a></p>
+			<p><a href="./recent.html">Recent Activity</a></p>
+			<p><a href="./section01.html">Section 01 [RSE-001 through RSE-100]</a></p>
+			<p>Section 02 [RSE-101 through RSE-200]</p>
+		</main>
+		<footer>
+			<small><a href="./rse_old/">Old Article Archive</a></small>
+		</footer>
+	</body>
 </html>
