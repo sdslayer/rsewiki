@@ -24,8 +24,7 @@ fetch(`https://api.github.com/${repository}/commits?path=${targetFile}`) // fetc
     console.log("Long Date: " + dateObj.toDateString())
     console.log("Short Date: " + dateObj.toLocaleDateString('en-US'))
     console.log("Unix Timestamp: " + dateObj.getTime())
-	var options = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false };
-	options.timeZone = 'PST';
+	var options = { year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true };
 	options.timeZoneName = 'short';
 	document.getElementById("demo").innerHTML = dateObj.toLocaleString("en-US", options);
 })
