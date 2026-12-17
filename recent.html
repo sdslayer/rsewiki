@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Recent Activity | RSE Wiki</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recent additions and edits to the RSE Wiki's Section 01 articles.">
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./sections2.css">
+  <style>
+    body { color: white; font-family: Helvetica, Arial, sans-serif; text-align: center; }
+    main { max-width: 1060px; margin: 0 auto; }
+    nav, table, #filters { background: black; }
+    nav, #filters { padding: 9px 0; font-size: 17px; }
+    a:link, a:visited, button { color: cyan; }
+    a:hover, a:focus-visible, button:hover, button:focus-visible {
+      color: #ff5050; text-decoration: underline; font-weight: inherit;
+    }
+    nav a { margin: 0 6px; white-space: nowrap; }
+    button {
+      font: inherit; background: transparent; border: none;
+      cursor: pointer; padding: 4px 7px;
+    }
+    button[aria-pressed="true"] { color: white; text-decoration: underline; text-underline-offset: 4px; }
+    #filters { margin-top: 16px; font-size: 15px; }
+    table { width: 100%; border-spacing: 0; margin-bottom: 16px; }
+    th, td { padding: 12px 10px; }
+    th { background: black; position: sticky; top: 0; border-bottom: 1px solid #aaa; }
+    td { border-bottom: 1px solid #424242; }
+    td:first-child { font-size: 15px; font-variant-numeric: tabular-nums; }
+    td:nth-child(3), th:nth-child(3) { text-align: left; overflow-wrap: anywhere; }
+    td:last-child { font-size: 14px; }
+    .action { font-weight: bold; text-transform: uppercase; font-size: 14px; }
+    [data-action="Created"] .action { color: #80ff96; }
+    tbody tr:hover, tbody tr:focus-within { background: #200020; }
+    @media (max-width: 740px) {
+      h1 { font-size: 26px; }
+      table, tbody { display: block; }
+      thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      tr:not([hidden]) {
+        display: grid; grid-template-columns: 1fr auto;
+        align-items: center; border-top: 1px solid #666; padding: 7px 3px;
+      }
+      td { border: none; text-align: left; padding: 5px; }
+      td:nth-child(3) { grid-column: 1; grid-row: 1; }
+      td.action { grid-column: 2; grid-row: 1; }
+      td:nth-child(even) { text-align: right; }
+      td:first-child, td:last-child, td.action { font-size: 13px; }
+      td[colspan] { grid-column: 1 / -1; text-align: center; }
+      button { font-size: 13px; padding: 7px 3px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>RECENT ACTIVITY</h1>
+  <main>
+    <nav><a href="./index.html">[HOME]</a> <a href="./section01.html">[SECTION 01]</a></nav>
+    <div id="filters" role="group" aria-label="Filter by change" hidden>
+      <button type="button" data-filter="All" aria-pressed="true">[ALL]</button>
+      <button type="button" data-filter="Created" aria-pressed="false">[CREATED]</button>
+      <button type="button" data-filter="Edited" aria-pressed="false">[EDITED]</button>
+    </div>
+    <table aria-label="Section 01 article activity, newest first">
+      <thead>
+        <tr>
+          <th scope="col">DATE &amp; TIME</th>
+          <th scope="col">ACTION</th>
+          <th scope="col">ARTICLE</th>
+          <th scope="col">GITHUB</th>
+        </tr>
+      </thead>
+      <tbody>
+      <!-- BEGIN ACTIVITY -->
+      <tr><td colspan="4">Article history is available after a build from the Git repository.</td></tr>
+      <!-- END ACTIVITY -->
+      </tbody>
+    </table>
+    <nav><a href="./index.html">[HOME]</a> <a href="./sort/table.html">[SORTABLE TABLE]</a></nav>
+  </main>
+  <script>
+    const rows = [...document.querySelectorAll('tr[data-action]')];
+    const filters = document.getElementById('filters');
+    const buttons = filters.querySelectorAll('button');
+    for (const button of buttons) {
+      const type = button.dataset.filter;
+      const matches = row => type === 'All' || row.dataset.action === type;
+      const count = rows.filter(matches).length;
+      button.textContent = '[' + type.toUpperCase() + ' (' + count + ')]';
+      button.hidden = !count;
+      button.addEventListener('click', () => {
+        for (const row of rows) row.hidden = !matches(row);
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      });
+    }
+    filters.hidden = !rows.length;
+
+    const localTime = new Intl.DateTimeFormat('en-US', {
+      year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: 'numeric', minute: '2-digit', second: '2-digit',
+      hour12: true, timeZoneName: 'short'
+    });
+    for (const time of document.querySelectorAll('time')) {
+      time.textContent = localTime.format(new Date(time.dateTime));
+    }
+  </script>
+</body>
+</html>
