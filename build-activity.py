@@ -104,9 +104,9 @@ def local_author(name, email):
     match = re.fullmatch(rf'(?:[0-9]+\+)?({LOGIN})@users\.noreply\.github\.com',
                          email.strip(), re.I)
     if match:
-        return '@' + match[1]
-    name = name.strip()
-    return name if name and '@' not in name.lstrip('@') and name != email.strip() else 'Unknown'
+        return match[1]
+    name = name.strip().lstrip('@').strip()
+    return name if name and '@' not in name and name != email.strip() else 'Unknown'
 
 
 def github_authors(events):
@@ -278,7 +278,7 @@ def row(event, logins):
     login = logins.get(sha)
     credit = escape(author)
     if login:
-        credit = escape('@' + login)
+        credit = escape(login)
         if not login.endswith('[bot]'):
             credit = f'<a href="https://github.com/{escape(login)}">{credit}</a>'
     dt = datetime.fromtimestamp(stamp, timezone.utc)
