@@ -87,3 +87,9 @@ a:hover {
   background-color: transparent;
   text-decoration: underline;
 }
+
+.transcript th,
+.transcript td {
+    text-align: center;
+    vertical-align: middle;
+}
