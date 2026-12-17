@@ -118,6 +118,7 @@ th,td { padding:1px; }
 th { white-space:nowrap; }
 td:nth-child(2),td:nth-child(5) { overflow-wrap:anywhere; }
 td:nth-child(3) { white-space:nowrap; }
+th:nth-child(4),td:nth-child(4) { padding-left:17px; }
 td:nth-child(4) { text-align:right; }
 td svg { width:20px; height:22px; display:block; shape-rendering:crispEdges; }
 hr { margin:.5em 0; }
