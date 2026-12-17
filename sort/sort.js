@@ -1,43 +1,36 @@
-/**
- * Sorts a HTML table.
- * 
- * @param {HTMLTableElement} table The table to sort
- * @param {number} column The index of the column to sort
- * @param {boolean} asc Determines if the sorting will be in ascending
- */
-function sortTableByColumn(table, column, asc = true) {
-    const dirModifier = asc ? 1 : -1;
-    const tBody = table.tBodies[0];
-    const rows = Array.from(tBody.querySelectorAll("tr"));
+(() => {
+  const levels = ['0', '1', '2', '3', '4', '5', '5+', '5++'];
+  const names = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
 
-    // Sort each row
-    const sortedRows = rows.sort((a, b) => {
-        const aColText = a.querySelector(`td:nth-child(${ column + 1 })`).textContent.trim();
-        const bColText = b.querySelector(`td:nth-child(${ column + 1 })`).textContent.trim();
-
-        return aColText > bColText ? (1 * dirModifier) : (-1 * dirModifier);
+  for (const table of document.querySelectorAll('.table-sortable')) {
+    const headers = [...table.tHead.rows[0].cells];
+    const body = table.tBodies[0];
+    const entries = [...body.rows].map(row => {
+      const [id, name, danger, clearance] = [...row.cells].map(c => c.textContent.trim());
+      const rank = value => levels.indexOf(value.replace(/\s+/g, ''));
+      return { row, id: Number(id), name, ranks: [rank(danger), rank(clearance)] };
     });
 
-    // Remove all existing TRs from the table
-    while (tBody.firstChild) {
-        tBody.removeChild(tBody.firstChild);
+    function sort(column) {
+      const descending = headers[column].getAttribute('aria-sort') === 'ascending';
+      const direction = descending ? -1 : 1;
+      entries.sort((a, b) => {
+        let diff;
+        if (column === 0) diff = a.id - b.id;
+        else if (column === 1) diff = names.compare(a.name, b.name);
+        else {
+          const x = a.ranks[column - 2], y = b.ranks[column - 2];
+          // Keep missing or unrecognized levels at the bottom in either direction.
+          if ((x < 0) !== (y < 0)) return x < 0 ? 1 : -1;
+          diff = x - y;
+        }
+        return diff * direction || a.id - b.id;
+      });
+      body.append(...entries.map(entry => entry.row));
+      headers.forEach(th => th.removeAttribute('aria-sort'));
+      headers[column].setAttribute('aria-sort', descending ? 'descending' : 'ascending');
     }
 
-    // Re-add the newly sorted rows
-    tBody.append(...sortedRows);
-
-    // Remember how the column is currently sorted
-    table.querySelectorAll("th").forEach(th => th.classList.remove("th-sort-asc", "th-sort-desc"));
-    table.querySelector(`th:nth-child(${ column + 1})`).classList.toggle("th-sort-asc", asc);
-    table.querySelector(`th:nth-child(${ column + 1})`).classList.toggle("th-sort-desc", !asc);
-}
-
-document.querySelectorAll(".table-sortable th").forEach(headerCell => {
-    headerCell.addEventListener("click", () => {
-        const tableElement = headerCell.parentElement.parentElement.parentElement;
-        const headerIndex = Array.prototype.indexOf.call(headerCell.parentElement.children, headerCell);
-        const currentIsAscending = headerCell.classList.contains("th-sort-asc");
-
-        sortTableByColumn(tableElement, headerIndex, !currentIsAscending);
-    });
-});
+    headers.forEach((th, column) => th.addEventListener('click', () => sort(column)));
+  }
+})();
