@@ -8,11 +8,11 @@
   const folder = parts.pop();
 
   const filename = /\.html$/i.test(page) ? page : page + '.html';
-  const targetFile = /^section\d+$/i.test(folder)
+  const targetFile = /^(?:section\d+|info)$/i.test(folder)
     ? folder + '/' + filename
     : filename;
 
-  const url = new URL('https://api.github.com/repos/sdslayer100/rsewiki/commits');
+  const url = new URL('https://api.github.com/repos/sdslayer/rsewiki/commits');
   url.searchParams.set('path', targetFile);
   url.searchParams.set('per_page', '10');
 
