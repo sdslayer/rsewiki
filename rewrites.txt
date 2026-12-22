@@ -10,3 +10,5 @@
 # abc1234 008
 #
 # Remove a line to undo its override. Existing [rewrite] tags still apply.
+
+https://github.com/sdslayer/rsewiki/commit/e423d139efec84a0b268dedadade5d6c28c17e1a # RSE-023: Hospital of Friend Helper -> RSE-023: Hilarious Sculpture
