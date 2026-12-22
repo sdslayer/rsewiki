@@ -12,3 +12,4 @@
 # Remove a line to undo its override. Existing [rewrite] tags still apply.
 
 https://github.com/sdslayer/rsewiki/commit/e423d139efec84a0b268dedadade5d6c28c17e1a # RSE-023: Hospital of Friend Helper -> RSE-023: Hilarious Sculpture
+https://github.com/sdslayer/rsewiki/commit/0654dd01c28c3f1184b5107aa0f09c2c2241bacc # RSE-024: The Insulting Tree Man
