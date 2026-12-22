@@ -55,6 +55,20 @@ def title(source):
     return ' '.join(''.join(article.title).split())
 
 
+@lru_cache(maxsize=32)
+def index_titles(source):
+    """Include unlinked placeholders such as <p>RSE-023: Old title</p>."""
+    page = PARSERS['Article']()
+    page.feed(source)
+    page.close()
+    titles = {}
+    for line in ''.join(page.text).splitlines():
+        match = re.fullmatch(r'RSE-([0-9]{3})\s*:\s*(.+)', ' '.join(line.split()), re.I)
+        if match:
+            titles[match[1]] = match[2].strip()
+    return titles
+
+
 def catalog():
     paths = published((ROOT / INDEXES[0]).read_text(encoding='utf-8-sig'))
     return {p: title((ROOT / p).read_text(encoding='utf-8-sig'))
@@ -97,6 +111,7 @@ class Change(NamedTuple):
     rewrite: bool
     current: bool
     author: str
+    title_hint: tuple = ()
 
 
 def local_author(name, email):
@@ -149,10 +164,12 @@ def rewrite_overrides():
     """Read optional, retroactive labels without changing the original commits."""
     path = ROOT / 'rewrites.txt'
     overrides = set()
+    hints = {}
     if not path.is_file():
-        return overrides
+        return overrides, hints
     for line_no, raw in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
-        line = raw.partition('#')[0].strip()
+        line, _, note = raw.partition('#')
+        line = line.strip()
         if not line:
             continue
         match = re.fullmatch(
@@ -170,8 +187,16 @@ def rewrite_overrides():
                 print(f'WARNING: Unknown or ambiguous SHA on rewrites.txt line {line_no}.')
                 continue
             sha = results[0]
-        overrides.add((sha, f'section01/{number.zfill(3)}.html' if number else None))
-    return overrides
+        target = f'section01/{number.zfill(3)}.html' if number else None
+        overrides.add((sha, target))
+        # Optional fallback for a missing historical title. Ignore ordinary comments.
+        pair = re.fullmatch(r'RSE-(\d{3}):\s*(.+?)\s*(?:->|→)\s*RSE-\1:\s*(.+)',
+                            note.strip(), re.I)
+        if pair:
+            path_hint = f'section01/{pair[1]}.html'
+            if not target or target == path_hint:
+                hints[sha, path_hint] = (pair[2].strip(), pair[3].strip())
+    return overrides, hints
 
 
 def candidates():
@@ -184,7 +209,7 @@ def candidates():
         except subprocess.SubprocessError:
             print('WARNING: Could not fetch older commits. Using local history.')
     skip = set(boundary.read_text().split()) if boundary.exists() else set()
-    overrides = rewrite_overrides()
+    overrides, hints = rewrite_overrides()
     log = git('log', '--root', '--no-merges', '--topo-order', '--find-renames=50%',
               '--format=@@%H %at %P%x00%an%x00%ae%x00%s', '--name-status', 'HEAD', '--',
               'section01/[0-9][0-9][0-9].html')
@@ -211,11 +236,12 @@ def candidates():
         for old, new in pairs:
             tagged = ('[rewrite]' in subject or (sha, None) in overrides
                       or (sha, new) in overrides)
-            rewrite = bool(old and new and tagged)
+            # A first HTML file can replace a story previously listed by title only.
+            rewrite = bool(new and tagged)
             if not hide:
                 changes.append(Change(int(seconds), sha, parent, old, new,
                                       rewrite, bool(new and new not in retired),
-                                      local_author(name, email)))
+                                      local_author(name, email), hints.get((sha, new), ())))
             if old != new or rewrite:
                 retired.update((old, new))
     return sorted(changes, key=lambda c: c.stamp, reverse=True)
@@ -262,12 +288,24 @@ def describe(c, files, articles):
 
     old = title(files.get(f'{c.parent}:{c.old}', '')) if c.old else ''
     new = title(files.get(f'{c.sha}:{c.new}', '')) if c.new else ''
+    prior_path = c.old or c.new
     if not c.new:
         action = 'Deleted'
+    elif c.rewrite:
+        action = 'Rewritten'
+        if c.old and not before and c.old != c.new:
+            # A hidden source should never appear in a public rename.
+            prior_path, old = c.new, ''
+        if not old:
+            for index in INDEXES:
+                source = files.get(f'{c.parent}:{index}', '')
+                old = index_titles(source).get(Path(prior_path).stem, '')
+                if old:
+                    break
+        if (not old or old == new) and c.title_hint and c.title_hint[1] == new:
+            old = c.title_hint[0]
     elif not c.old or (not before and c.old != c.new):
         action = 'Created'
-    elif c.rewrite and before:
-        action = 'Rewritten'
     elif before and (c.old != c.new or (old and new and old != new)):
         action = 'Renamed'
     else:
@@ -279,8 +317,8 @@ def describe(c, files, articles):
         description = escape(label(c.new, new))
         if live and new == articles[c.new]:
             description = f'<a href="./{c.new}">{description}</a>'
-        if action in ('Renamed', 'Rewritten') and (c.old != c.new or old != new):
-            prior = escape(label(c.old, old))
+        if action in ('Renamed', 'Rewritten') and (prior_path != c.new or (old and old != new)):
+            prior = escape(label(prior_path, old))
             description = f'<span class="prior">{prior}</span> → ' + description
     return c.stamp, c.sha, action, description, c.author
 
@@ -292,6 +330,8 @@ def history(articles):
         group = changes[start:start + MAX_EVENTS]
         specs = set()
         for c in group:
+            if c.rewrite and c.parent and not c.old:
+                specs.update(f'{c.parent}:{index}' for index in INDEXES)
             for rev, path in ((c.parent, c.old), (c.sha, c.new)):
                 if rev and path:
                     specs.update(f'{rev}:{p}' for p in (*INDEXES, path))
