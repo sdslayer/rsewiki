@@ -10,18 +10,27 @@
     <meta name="og:image" content="https://rsewiki.netlify.app/section01/media/057-4.png">
     <link rel="stylesheet" href="entries.css">
     <style>
-      #rse-057-4 {
+      .rse-057-instance {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "description photo";
         align-items: start;
         gap: 24px;
+        margin-block: 1em;
       }
 
-      #rse-057-4 > p {
+      .rse-057-instance.image-left {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "photo description";
+      }
+
+      .rse-057-instance > p {
+        grid-area: description;
         margin-block: 0;
       }
 
-      #rse-057-4 > table {
+      .rse-057-instance > table {
+        grid-area: photo;
         display: table;
         float: none;
         width: auto;
@@ -29,29 +38,77 @@
         margin: 0 24px 0 0;
       }
 
-      #rse-057-4 th {
+      .rse-057-instance.image-left > table {
+        margin: 0 0 0 24px;
+      }
+
+      .rse-057-instance th {
         text-align: center;
         white-space: normal;
       }
 
-      #rse-057-4 img {
+      .rse-057-instance img {
         display: block;
         float: none;
         height: 300px;
         width: auto;
-        max-width: 100%;
+        max-width: min(100%, 40vw);
         object-fit: contain;
         margin: 0 auto;
       }
 
       @media (max-width: 760px) {
-        #rse-057-4 {
+        .rse-057-instance,
+        .rse-057-instance.image-left {
           grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "description" "photo";
           gap: 12px;
         }
 
-        #rse-057-4 > table {
+        .rse-057-instance > table,
+        .rse-057-instance.image-left > table {
           margin: 0 auto;
+        }
+
+        .rse-057-instance img {
+          max-width: min(100%, 85vw);
+        }
+      }
+
+      /* Only 057-1 has a second image below its text. */
+      #rse-057-1 {
+        grid-template-areas:
+          "description photo"
+          "detail      photo";
+        grid-template-rows: auto 1fr;
+      }
+
+      #rse-057-1 > table.detail-photo {
+        grid-area: detail;
+        place-self: end;
+        margin: 0;
+        width: 310px;
+        max-width: 100%;
+        table-layout: fixed;
+      }
+
+      #rse-057-1 .detail-photo img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 10 / 7;
+        object-fit: cover;
+        object-position: center 25%;
+      }
+
+      @media (max-width: 760px) {
+        #rse-057-1 {
+          grid-template-areas: "description" "photo" "detail";
+          grid-template-rows: auto auto auto;
+        }
+
+        #rse-057-1 > table.detail-photo {
+          place-self: start center;
+          width: min(310px, 85vw);
         }
       }
     </style>
@@ -96,10 +153,10 @@
     <hr>
     </hr>
     <h3>INSTANCES</h3>
-	
-<p>
 
-	<b>RSE 057-1</b> is a set of traffic lights at the intersection of South Bridge Street and East Jefferson Street. RSE-057-1 has been documented to display the following anomalous behaviors at least once:
+<section id="rse-057-1" class="rse-057-instance">
+  <p>
+    <b>RSE 057-1</b> is a set of traffic lights at the intersection of South Bridge Street and East Jefferson Street. RSE-057-1 has been documented to display the following anomalous behaviors at least once:
 	<br>
 	𝐈. Displaying lights of various colors, despite only being equipped with the typical red, yellow, and green
 	<br>
@@ -110,10 +167,33 @@
 	𝐈𝐕. Ceasing function altogether by displaying no lights
 	<br>
 	The anomalous properties of RSE-057-1 appear to only last for a single traffic cycle, reverting back to normal when the intersection completes a circuit.
-	
-	<br><br>
-	
-	<b>RSE 057-2</b> is a railroad crossing located on North Clinton Street near its intersection with Union Street. The crossing surrounds two tracks, and is equipped with two single-cantilever towers on either side of the tracks, as well as a standalone gated signal facing north. RSE-057-2 is the most active of the RSE-057 instances, exhibiting upwards of 10 events per day. RSE-057-2 has been documented to display the following anomalous behaviors at least once:
+  </p>
+  
+  <table>
+    <tbody>
+      <tr>
+        <th><img src="media/057-1.png" style="height:400px;width:auto;" alt="RSE-057-1 during an event"></th>
+      </tr>
+      <tr>
+        <th>RSE-057-1 during an event, seen from the<br>nearby Cancun Mexican Grill, with<br>an RSE personnel seen guiding traffic</th>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="detail-photo">
+    <tbody>
+      <tr>
+        <th><img src="media/057-1b.png" alt="Closer view of the intersection during the RSE-057-1 event"></th>
+      </tr>
+      <tr>
+        <th>Right image, zoomed in</th>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<p>
+  <b>RSE 057-2</b> is a railroad crossing located on North Clinton Street near its intersection with Union Street. The crossing surrounds two tracks, and is equipped with two single-cantilever towers on either side of the tracks, as well as a standalone gated signal facing north. RSE-057-2 is the most active of the RSE-057 instances, exhibiting upwards of 10 events per day. RSE-057-2 has been documented to display the following anomalous behaviors at least once:
 	<br>
 	𝐈. Activating when no train or debris on the tracks is present
 	<br>
@@ -124,10 +204,11 @@
 	𝐈𝐕. Activating only the warning bell when a train is approaching
 	<br>
 	The anomalous properties of RSE-057-2 appear to last anywhere from 10 seconds to 5 minutes. These properties have also been noted to work in tandem, as anomalous events sometimes contain multiple of these phenomenon at once. For clarity, they are described as individual traits above.
-	
-	<br><br>
-	
-	<b>RSE 057-3</b> is a single standard stop sign at the intersection of Maple Street and West South Street. RSE-057-3 refers specifically to the south facing stop sign that a northbound driver would follow the instruction of. The other three stop signs in the intersection appear to be unaffected. RSE-057-3 has been documented to display the following anomalous behaviors at least once:
+</p>
+
+<section id="rse-057-3" class="rse-057-instance image-left">
+  <p>
+    <b>RSE 057-3</b> is a single standard stop sign at the intersection of Maple Street and West South Street. RSE-057-3 refers specifically to the south facing stop sign that a northbound driver would follow the instruction of. The other three stop signs in the intersection appear to be unaffected. RSE-057-3 has been documented to display the following anomalous behaviors at least once:
 	<br>
 	𝐈. Sounding a warning bell, despite not being equipped with one.
 	<br>
@@ -136,9 +217,21 @@
 	𝐈𝐈𝐈. Removing the words from its surface
 	<br>
 	The anomalous properties of RSE-057-3 usually last anywhere from 5 to 30 seconds, although in rare cases events have been observed lasting as long as three minutes. Unlike RSE-057-2, multiple of these properties have never been observed occurring at the same time.
-</p>
+  </p>
+  
+  <table>
+    <tbody>
+      <tr>
+        <th><img src="media/057-3.png" style="height:400px;width:auto;" alt="RSE-057-4 under normal circumstances"></th>
+      </tr>
+      <tr>
+        <th>RSE-057-3 seen from afar during an event<br>The event ended before the observer could get a closer image</th>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-<section id="rse-057-4">
+<section id="rse-057-4" class="rse-057-instance">
   <p>
     <b>RSE 057-4</b> is a standard speed limit sign on Willow Highway at its intersection with Ledge Moor Boulevard, reading 25 MPH. RSE-057-4 is the least active RSE-057 instance, only having four documented events. RSE-057-4 has been documented to display the following anomalous behaviors at least once:
 	<br>
@@ -160,8 +253,9 @@
   </table>
 </section>
 
-<p>
-	<b>RSE 057-5</b> is a set of two hanging four-way intersection control beacons at the intersection of Jefferson Highway and Michigan Route 43. RSE-057-5 has been documented to display the following anomalous behaviors at least once:
+<section id="rse-057-5" class="rse-057-instance image-left">
+  <p>
+    <b>RSE 057-5</b> is a set of two hanging four-way intersection control beacons at the intersection of Jefferson Highway and Michigan Route 43. RSE-057-5 has been documented to display the following anomalous behaviors at least once:
 	<br>
 	𝐈. Displaying flashing or solid green lights, despite only being equipped with red lights
 	<br>
@@ -172,9 +266,20 @@
 	𝐈𝐕. Imitating a normal traffic light, having lights facing one road be solid red, while the lights facing the other road are off.
 	<br>
 	The anomalous properties of RSE-057-5 appear to consistently last for about 10 seconds, or one traffic cycle if Behavior 𝐈𝐕 is occurring.
+  </p>
+  
+  <table>
+    <tbody>
+      <tr>
+        <th><img src="media/057-5.png" alt="RSE-057-5 during an event"></th>
+      </tr>
+      <tr>
+        <th>RSE-057-5 during an event</th>
+      </tr>
+    </tbody>
+  </table>
+</section>
 
-</p>
-	
 	<hr>
     </hr>
     <h3>CONTAINMENT PROCEDURES</h3>
