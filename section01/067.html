@@ -9,6 +9,75 @@
     <meta name="og:description" content="RSE-067: Charlie Kirk">
     <meta name="og:image" content="https://rsewiki.netlify.app/section01/media/067.png">
     <link rel="stylesheet" href="entries.css">
+    <style>
+      /* Only LOG 067-1 uses this layout. */
+      .log067-layout {
+        clear: both;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-areas: "transcript recording";
+        gap: 24px;
+        align-items: start;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 min(24px, 2vw);
+      }
+      .log067-text {
+        grid-area: transcript;
+        min-width: 0;
+        overflow-x: auto;
+      }
+      .log067-layout table {
+        display: table;
+        float: none;
+        width: 100%;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      .log067-layout .log067-recording {
+        grid-area: recording;
+        position: sticky;
+        top: 16px;
+        table-layout: fixed;
+        min-width: 0;
+      }
+      .log067-recording th { text-align: center; white-space: normal; }
+      .log067-recording video,
+      .log067-recording .log067-play {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #101010;
+        object-fit: contain;
+      }
+      .log067-recording .log067-play {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #eee;
+        font: 15px/1.3 system-ui, sans-serif;
+        text-decoration: none;
+      }
+      .log067-play:hover, .log067-play:focus-visible { background: #222; }
+      .log067-play:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+      .log067-play svg { width: clamp(36px, 5vw, 62px); height: auto; }
+      @media (max-width: 960px) {
+        .log067-layout {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "recording" "transcript";
+          gap: 16px;
+          padding: 0;
+        }
+        .log067-layout .log067-recording {
+          position: static;
+          max-width: 640px;
+          margin: 0 auto;
+        }
+        .log067-text .transcript { min-width: 520px; }
+      }
+    </style>
   </head>
 
 <script src="./last-updated.js" defer></script>
@@ -26,7 +95,7 @@
     <p>
       <table style="margin-left:24px; margin-right:24px;">
         <tr>
-          <th><img src="media/067.png" style="height:225px;width:auto;"/></th>
+          <th><img src="media/067-1.png" style="height:225px;width:auto;"/></th>
         </tr>
         <tr>
           <th>RSE-067-1</th>
@@ -76,9 +145,11 @@
 	<div>Date: Friday, September 12, 2025 [2:41PM]</div>
 	<div>Observer(s): Dr. Josh</div>
 	<div>Subject(s): Mr. Baldwin (OpenAI supervisor), Investigator Torres</div>
-	<div>Apparatus(es): Dell laptop running Microsoft Windows 11</div>
+	<div>Apparatus(es): Dell laptop running Microsoft Windows 10</div>
 	<br>
-	<table class="transcript" style="width:50%; margin:0 auto; float:none; display:table;">
+    <div class="log067-layout">
+      <div class="log067-text" role="region" aria-label="LOG 067-1 transcript" tabindex="0">
+        <table class="transcript">
   <tr>
     <th style="width:10%">TIME</th>
     <th style="width:10%">SPEAKER</th>
@@ -120,12 +191,12 @@
     <td><i>Random images of RSE-067-1 begin flickering in various shapes, sizes, and colors at random positions on the screen on the laptop.</i></td>
   </tr>
   <tr>
-    <td>02:43:14 PM</td>
+    <td>02:43:12 PM</td>
     <td>Mr. Baldwin</td>
     <td>Oh! Oh, something is happening alright!</td>
   </tr>
   <tr>
-    <td>02:43:20 PM</td>
+    <td>02:43:17 PM</td>
     <td>Dr. Josh</td>
     <td>Please describe to the best of your ability what you are seeing.</td>
   </tr>
@@ -142,12 +213,12 @@
   <tr>
     <td>02:43:52 PM</td>
     <td>Mr. Baldwin</td>
-    <td>The colors are all fucked up on some of them and they're appearing everywhere on the screen!</td>
+    <td>The colors are all fucked up on most of them and they're appearing everywhere on the screen!</td>
   </tr>
   <tr>
     <td>02:44:10 PM</td>
     <td>Investigator Torres</td>
-    <td>Some of the images are also resized to irregular aspect ratios.</td>
+    <td>Some of the images are also resized to irregular aspect ratios and shapes.</td>
   </tr>
   <tr>
     <td>02:44:31 PM</td>
@@ -184,7 +255,54 @@
     <td></td>
     <td><i>Mr. Baldwin and Investigator Torres leave the room containing RSE-067-2.</i></td>
   </tr>
-</table>
+        </table>
+      </div>
+      <table class="log067-recording" role="presentation">
+        <tr>
+          <th>
+            <a id="log067-play" class="log067-play" href="media/LOG067-1.mp4"
+               aria-label="Play screen recording of LOG 067-1. Contains flashing imagery.">
+			   <span>Play screen recording of LOG 067-1</span>
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M25 18 L47 32 L25 46 Z" fill="currentColor"/>
+              </svg>
+              <span>Contains flashing imagery</span>
+            </a>
+          </th>
+        </tr>
+        <tr>
+          <th id="log067-caption"><div>Screen recording of the apparatus involved in LOG 067-1 during the test.</div>
+		  <div>Irrelevant or protected information has been redacted.</div></th>
+        </tr>
+      </table>
+    </div>
+    <script>
+      // The link works without JavaScript. Only create the player on activation.
+      document.getElementById("log067-play").addEventListener("click", function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        const player = document.createElement("video");
+        player.controls = true;
+		player.volume = 0.5;
+        player.playsInline = true;
+        player.preload = "none";
+        player.setAttribute("aria-labelledby", "log067-caption");
+        player.addEventListener("error", () => {
+          const fallback = document.createElement("a");
+          fallback.href = this.href;
+          fallback.textContent = "Unable to play here. Open the MP4 directly.";
+          player.replaceWith(fallback);
+          fallback.focus();
+        }, { once: true });
+        player.src = this.href;
+        this.replaceWith(player);
+        player.focus({ preventScroll: true });
+        player.play().catch(() => {
+          // Native controls remain available if the browser requires another tap.
+        });
+      });
+    </script>
 <br>
 
 <hr>
